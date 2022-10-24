@@ -14,5 +14,9 @@ class PetDaoTest {
         PetDao petDao = new PetDao();
         List<Pet> newPetList = petDao.getNewList();
         assertEquals(12,newPetList.size());
+
+        for (Pet pet : newPetList) {
+            System.out.println(pet.getTitle());
+        }
     }
 }
