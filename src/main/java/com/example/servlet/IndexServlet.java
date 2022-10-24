@@ -19,7 +19,7 @@ public class IndexServlet extends HttpServlet {
         List<Pet> petList = petDao.getNewList();
         //3.将数据传递给视图（V）并展示（请求转发，浏览器的URL无变化）
         request.setAttribute("petList",petList);
-        request.getRequestDispatcher("/index.jsp").forward(request,response);
+        request.getRequestDispatcher("/index_plus.jsp").forward(request,response);
         //3.将数据传递给视图（V）并展示（重定向，浏览器的URL变化）
 //        request.getSession().setAttribute("petList",petList);
 //        response.sendRedirect(request.getContextPath()+"/index.jsp");

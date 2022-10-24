@@ -17,7 +17,7 @@ public class PetDao {
     public List<Pet> getNewList(){
         List<Pet> petList = null;
         try {
-            String sql = "select * from pets order by ondate desc limit 12";
+            String sql = "select * from pets order by id";
             petList = template.query(sql, new BeanPropertyRowMapper<>(Pet.class));
         } catch (Exception e) {
             e.printStackTrace();
