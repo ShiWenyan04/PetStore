@@ -10,10 +10,7 @@ public class PetDao {
 
     private JdbcTemplate template = new JdbcTemplate(JDBCUtils.getDataSource());
 
-    /**
-     * 获取最新上架12只宠物
-     * @return 宠物对象列表
-     */
+    // 获取最新上架12只宠物对象列表
     public List<Pet> getNewList(){
         List<Pet> petList = null;
         try {
@@ -23,6 +20,18 @@ public class PetDao {
             e.printStackTrace();
         } finally {
             return petList;
+        }
+    }
+    // 获取单个宠物对象
+    public Pet getById(int id){
+        Pet pet = null;
+        try {
+            String sql = "select * from pets where id = ?";
+            pet = template.queryForObject(sql,new BeanPropertyRowMapper<>(Pet.class),id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return pet;
         }
     }
 }

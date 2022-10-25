@@ -9,8 +9,7 @@
     <title>宠物商城-Plus</title>
     <link rel="shortcut icon" href="img/favicon.ico" />
     <link rel="stylesheet" href="css/bootstrap4.3.1.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
 <div class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom shadow-sm">

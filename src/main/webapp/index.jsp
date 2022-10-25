@@ -14,7 +14,7 @@
     </style>
 </head>
 <body>
-    <h1><%= "首页展示" %></h1>
+    <h1>首页展示</h1>
     <c:forEach items="${petList}" var="pet">
         <div class="petbox">
             <img src="${ctx}/petimg/${pet.photo}" width="200px" height="250px" />
