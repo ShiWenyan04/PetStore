@@ -18,7 +18,7 @@ public class DetailServlet extends HttpServlet {
         Pet pet = petDao.getById(Integer.parseInt(id));
         //3.将数据传递给视图（V）并展示（请求转发，浏览器的URL无变化）
         request.setAttribute("pet",pet);
-        request.getRequestDispatcher("/detail.jsp").forward(request,response);
+        request.getRequestDispatcher("/detail_plus.jsp").forward(request,response);
     }
 
     @Override

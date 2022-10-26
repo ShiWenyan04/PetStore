@@ -9,19 +9,28 @@
         .petbox{
             width: 600px;
             margin: 0 auto;
-            padding: 20px 20px;
         }
     </style>
 </head>
 <body>
     <h1>"宠物详情"</h1>
     <div class="petbox">
-        <img src="${ctx}/petimg/${pet.photo}" width="200px" height="250px" />
+        <img src="${ctx}/petimg/${pet.photo}" width="200" height="250" />
         <p>${pet.title}</p>
         <p>${pet.descs}</p>
         <p>${pet.tag}</p>
-        <p>${pet.price}</p>
-        <p><a href="${ctx}/DetailServlet?id=${pet.id}">加入购物车</a></p>
+        <p>价格：${pet.price}</p>
+        <p>库存：${pet.stock}</p>
+        <form action="${ctx}/AddToCartServlet" method="post">
+            <p>
+                数量：<input type="text" name="quantity" value="1">
+                <input type="hidden" name="id" value="${pet.id}">
+            </p>
+            <p>
+                <input type="submit" value="加入购物车">
+                <a href="${ctx}/IndexServlet">返回首页</a>
+            </p>
+        </form>
     </div>
 </body>
 </html>
