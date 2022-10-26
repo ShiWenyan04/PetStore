@@ -5,24 +5,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ShoppingCart {
+    //购物车内购物项对象列表
     private List<CartItem> cartItemList;
-
-    public ShoppingCart() {
-        this.cartItemList = new ArrayList<CartItem>();
-    }
-
     public List<CartItem> getCartItemList() {
         return cartItemList;
     }
-
     public void setCartItemList(List<CartItem> cartItemList) {
         this.cartItemList = cartItemList;
     }
 
-    public int getTotalItemCount(){
-        return this.cartItemList.size();
+    //购物车构造函数，初始化内部购物项列表对象
+    public ShoppingCart() {
+        this.cartItemList = new ArrayList<CartItem>();
     }
 
+    //获取购物车内宠物数量
     public int getTotalCount(){
         int count = 0;
         for (CartItem item :
@@ -31,7 +28,7 @@ public class ShoppingCart {
         }
         return  count;
     }
-
+    //获取购物车内宠物总金额
     public double getTotalMoney(){
         double money = 0;
         for (CartItem item :
@@ -40,8 +37,7 @@ public class ShoppingCart {
         }
         return  money;
     }
-
-
+    //添加宠物到购物车内
     public void add(int id,int quantity){
         PetDao petDao = new PetDao();
         Pet pet = petDao.getById(id);
@@ -58,15 +54,6 @@ public class ShoppingCart {
         }
         if(foundFlag == false){
             this.cartItemList.add(cartItem);
-        }
-    }
-
-    public void remove(int id){
-        for (CartItem item: this.cartItemList) {
-            if (item.getId() == id){
-                this.cartItemList.remove(item);
-                break;
-            }
         }
     }
 }

@@ -7,10 +7,6 @@ public class CartItem {
     private int quantity;
     private String photo;
 
-    public double getSubTotal() {
-        return this.quantity * this.price;
-    }
-
     public int getId() {
         return id;
     }
@@ -60,5 +56,9 @@ public class CartItem {
         this.price = price;
         this.quantity = quantity;
         this.photo = photo;
+    }
+    //购物项小计金额
+    public double getSubTotal() {
+        return this.quantity * this.price;
     }
 }
