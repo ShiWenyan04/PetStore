@@ -37,7 +37,7 @@ public class ShoppingCart {
         }
         return  money;
     }
-    //添加宠物到购物车内
+    //将宠物做为购物项添加到购物车内
     public void add(int id,int quantity){
         PetDao petDao = new PetDao();
         Pet pet = petDao.getById(id);
@@ -54,6 +54,15 @@ public class ShoppingCart {
         }
         if(foundFlag == false){
             this.cartItemList.add(cartItem);
+        }
+    }
+    //从购物车内移除购物项
+    public void remove(int id){
+        for (CartItem item: this.cartItemList) {
+            if (item.getId() == id){
+                this.cartItemList.remove(item);
+                break;
+            }
         }
     }
 }

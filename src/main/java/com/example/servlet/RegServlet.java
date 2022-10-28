@@ -14,6 +14,8 @@ public class RegServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         //1.获取请求参数 username、pwd、realname、email、phone、address
+        //请求参数中包含中文，需设置request的编码字符集为utf-8
+        request.setCharacterEncoding("utf-8");
         String username = request.getParameter("username");
         String pwd = request.getParameter("pwd");
         String realname = request.getParameter("realname");
@@ -27,7 +29,7 @@ public class RegServlet extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/login.jsp");
         }else{
         //3.2注册失败 重定向 注册页面
-            response.sendRedirect(request.getContextPath() + "/reg.jsp?msg=注册失败");
+            response.sendRedirect(request.getContextPath() + "/reg.jsp");
         }
     }
 

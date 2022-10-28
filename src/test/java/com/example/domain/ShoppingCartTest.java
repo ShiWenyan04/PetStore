@@ -54,4 +54,24 @@ class ShoppingCartTest {
         System.out.println("-----------第3次调用add方法----------");
         print();
     }
+
+    @Test
+    void remove() {
+        cart.add(15,2);//购物车添加 编号id为15的宠物，数量为2
+        cart.add(10,3);//购物车添加 编号id为10的宠物，数量为3
+        cart.add(22,1);//购物车添加 编号id为22的宠物，数量为1
+        System.out.println("-----------初始化购物车内购物项---------");
+        print();
+
+        cart.remove(10);//购物车删除 编号id为10购物项
+        assertEquals(3,cart.getTotalCount());//剩余2项，剩余数量为3
+        System.out.println("-----第1次调用remove方法 删除id为10购物项-----");
+        print();
+
+        cart.remove(15);//购物车删除 编号id为15购物项
+        assertEquals(1,cart.getTotalCount());//剩余1项，剩余数量为31
+        System.out.println("-----第2次调用remove方法 删除id为15购物项-----");
+        print();
+
+    }
 }

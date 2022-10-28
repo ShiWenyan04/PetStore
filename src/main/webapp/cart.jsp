@@ -5,7 +5,7 @@
     <div class="card">
         <div class="card-header">购物车</div>
         <div class="card-body">
-            <table class="table panel-body">
+            <table class="table panel-body cart">
                 <thead>
                 <tr>
                     <th></th>
@@ -30,7 +30,7 @@
                         <td>
                             <span> ¥ ${cartItem.getSubTotal()}</span>
                         </td>
-                        <td class="del">X</td>
+                        <td><a class="text-decoration-none" href="${ctx}/RemoveFromCartServlet?id=${cartItem.id}">X</a></td>
                     </tr>
                 </c:forEach>
                 </tbody>
