@@ -25,4 +25,21 @@ public class UserDao {
             return affectRows > 0;
         }
     }
+    //用户登录
+    public User getByEmailAndPwd(String email, String pwd){
+        User user = null;
+        try {
+            //1.编写sql
+            String sql = "select * from users where email = ? and pwd = ?";
+            //2.密码文本使用MD5加密
+            String pwdMD5= DigestUtils.md5DigestAsHex(pwd.getBytes(StandardCharsets.UTF_8));
+            //3.调用query方法
+            user = template.queryForObject(sql, new BeanPropertyRowMapper<User>
+                    (User.class), email,pwdMD5);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return user;
+        }
+    }
 }

@@ -9,7 +9,7 @@
                 <input class="form-control mb-2" name="pwd" required="" type="password" placeholder="用户密码">
                 <input class="btn btn-lg btn-warning btn-block" type="submit" value="登录">
                 <div class="text-center">
-                    <span>${msg}</span>
+                    <span class="text-danger">${msg}</span>
                 </div>
                 <a class="btn btn-lg btn-muted btn-block mt-4" href="${ctx}/RegServlet">没有账号？点击注册</a>
             </form>
