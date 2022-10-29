@@ -42,4 +42,49 @@ public class UserDao {
             return user;
         }
     }
+    //用户修改
+    public boolean edit(int id,String username, String realname,String email,String phone,String address){
+        int affectRows = 0;
+        try {
+            //1.编写sql
+            String sql = "update users set username=?, realname=?, email=?, phone=?, address=? where id=?";
+            //2.调用update方法，写入数据库
+            affectRows = template.update(sql,username, realname,email,phone,address,id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return affectRows > 0;
+        }
+    }
+    //密码修改
+    public boolean setPwd(int id,String oldPwd,String newPwd){
+        int affectRows = 0;
+        try {
+            //1.编写sql
+            String sql = "update users set pwd=? where id=? and pwd=?";
+            //2.密码文本使用MD5加密
+            String oldPwdMD5= DigestUtils.md5DigestAsHex(oldPwd.getBytes(StandardCharsets.UTF_8));
+            String newPwdMD5= DigestUtils.md5DigestAsHex(newPwd.getBytes(StandardCharsets.UTF_8));
+            //3.调用update方法，写入数据库
+            affectRows = template.update(sql,newPwdMD5,id,oldPwdMD5);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return affectRows > 0;
+        }
+    }
+    //用户充值
+    public boolean recharge(int id,double money){
+        int affectRows = 0;
+        try {
+            //1.编写sql
+            String sql = "update users set deposit=deposit+? where id=?";
+            //2.调用update方法，写入数据库
+            affectRows = template.update(sql,money,id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return affectRows > 0;
+        }
+    }
 }
