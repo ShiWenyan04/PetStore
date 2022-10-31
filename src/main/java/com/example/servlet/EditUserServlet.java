@@ -14,7 +14,7 @@ import java.io.IOException;
 public class EditUserServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        //1.获取请求参数 username、pwd、realname、email、phone、address
+        //1.获取请求参数id、username、pwd、realname、email、phone、address
         //请求参数中包含中文，需设置request的编码字符集为utf-8
         request.setCharacterEncoding("utf-8");
         int id = Integer.parseInt(request.getParameter("id"));
@@ -34,11 +34,11 @@ public class EditUserServlet extends HttpServlet {
             user.setPhone(phone);
             user.setAddress(address);
             request.setAttribute("msg","信息修改成功！");
-            request.getRequestDispatcher("/user.jsp").forward(request,response);
+            request.getRequestDispatcher("/userinfo.jsp").forward(request,response);
         }else{
         //3.2修改用户信息失败
             request.setAttribute("msg","信息修改失败！");
-            request.getRequestDispatcher("/user.jsp").forward(request,response);
+            request.getRequestDispatcher("/userinfo.jsp").forward(request,response);
         }
     }
 

@@ -23,7 +23,7 @@
             <a class="p-2 text-dark" href="${ctx}/login.jsp">请登录</a>
         </c:if>
         <c:if test="${!empty user}">
-            <a class="p-2 text-dark" href="${ctx}/UserInfoServlet">欢迎：<b>${user.username}</b></a>
+            <a class="p-2 text-dark" href="${ctx}/UserServlet">欢迎：<b>${user.username}</b></a>
         </c:if>
         <a class="p-2 text-dark" href="${ctx}/cart.jsp">购物车</a>
         <a class="p-2 text-dark" href="#">联系客服</a>
