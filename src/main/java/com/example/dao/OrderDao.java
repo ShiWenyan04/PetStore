@@ -1,6 +1,7 @@
 package com.example.dao;
 
 import com.example.domain.CartItem;
+import com.example.domain.Pet;
 import com.example.domain.ShoppingCart;
 import com.example.domain.User;
 import com.example.utils.JDBCUtils;
@@ -16,14 +17,34 @@ import java.sql.Statement;
 public class OrderDao {
     private JdbcTemplate template=new JdbcTemplate(JDBCUtils.getDataSource());
 
-    //检查是否可以创建订单：（1）账户余额是否大于订单金额？（2）宠物库存是否充足？
-    private Boolean check(User user, ShoppingCart cart){
-        return true;
+    //检查是否可以创建订单：（1）账户余额是否大于订单金额？
+    public Boolean checkDeposit(User user, ShoppingCart cart){
+        return user.getDeposit() >= cart.getTotalMoney();
+    }
+    //检查是否可以创建订单：（2）宠物库存是否充足？
+    public Boolean checkStock(ShoppingCart cart){
+        Boolean result = true;
+        PetDao petDao = new PetDao();
+        //检查每一个购物项的宠物库存是否充足，有不足的则返回false，中断循环
+        for (CartItem item : cart.getCartItemList()) {
+            Pet pet =petDao.getById(item.getId());
+            if (pet.getStock() < item.getQuantity()){
+                result = false;
+                break;
+            }
+        }
+        return result;
     }
 
-
-    public void add(User user, ShoppingCart cart){
-        //检查库存  检查客户余额是否足够
+    public String add(User user, ShoppingCart cart){
+        //检查账户余额
+        if (checkDeposit(user,cart) == false){
+            return "账户余额不足，请先充值。";
+        }
+        //检查宠物库存
+        if (checkStock(cart) == false){
+            return "宠物库存不足，请修改购买数量。";
+        }
         int newOrderId = 0;
         try {
             //1.新增Order记录SQL语句，订单创建时间用MySQL内置函数 NOW()，订单状态state为'已付款'
@@ -58,9 +79,10 @@ public class OrderDao {
                 String sqlPet="update pets set stock=stock-? where id=?";
                 template.update(sqlPet, item.getQuantity(),item.getId());
             }
-
+            return "订单创建成功。";
         } catch (Exception e) {
             e.printStackTrace();
+            return "订单创建失败。";
         }
     }
 }
