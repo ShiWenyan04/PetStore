@@ -1,11 +1,16 @@
 package com.example.servlet;
 
+import com.example.dao.OrderDao;
+import com.example.domain.Order;
+import com.example.domain.User;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.List;
 
 @WebServlet("/UserServlet")
 public class UserServlet extends HttpServlet {
@@ -29,7 +34,11 @@ public class UserServlet extends HttpServlet {
                     response.sendRedirect(request.getContextPath() + "/userdeposit.jsp");
                     break;
                 case "userorder":
-                    response.sendRedirect(request.getContextPath() + "/userorder.jsp");
+                    OrderDao orderDao = new OrderDao();
+                    User user = (User)request.getSession().getAttribute("user");
+                    List<Order> orderList = orderDao.getListByUserId(user.getId());
+                    request.setAttribute("orderList",orderList);
+                    request.getRequestDispatcher("userorder.jsp").forward(request,response);
                     break;
                 default:
                     response.sendRedirect(request.getContextPath() + "/userinfo.jsp");

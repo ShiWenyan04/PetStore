@@ -39,7 +39,7 @@
         <div class="card-footer">
             <div class="row">
                 <div class="offset-6 col-2"><a class="btn btn-warning" href="${ctx}/IndexServlet">继续浏览</a></div>
-                <div class="col-2"><a class="btn btn-warning" href="${ctx}/CreateOrderServlet">立即结算</a></div>
+                <div class="col-2"><a class="btn btn-warning" href="${ctx}/ConfirmOrderServlet">确认订单</a></div>
                 <div class="col-2"> 总计: ¥ <span id="totalMoney">${cart.getTotalMoney()}</span></div>
             </div>
         </div>

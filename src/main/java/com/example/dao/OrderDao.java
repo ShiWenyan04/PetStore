@@ -1,10 +1,8 @@
 package com.example.dao;
 
-import com.example.domain.CartItem;
-import com.example.domain.Pet;
-import com.example.domain.ShoppingCart;
-import com.example.domain.User;
+import com.example.domain.*;
 import com.example.utils.JDBCUtils;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.PreparedStatementCreator;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -13,6 +11,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 
 public class OrderDao {
     private JdbcTemplate template=new JdbcTemplate(JDBCUtils.getDataSource());
@@ -36,14 +35,15 @@ public class OrderDao {
         return result;
     }
 
+    //创建订单，返回字符串
     public String add(User user, ShoppingCart cart){
         //检查账户余额
         if (checkDeposit(user,cart) == false){
-            return "账户余额不足，请先充值。";
+            return "账户余额不足";
         }
         //检查宠物库存
         if (checkStock(cart) == false){
-            return "宠物库存不足，请修改购买数量。";
+            return "宠物库存不足";
         }
         int newOrderId = 0;
         try {
@@ -79,10 +79,22 @@ public class OrderDao {
                 String sqlPet="update pets set stock=stock-? where id=?";
                 template.update(sqlPet, item.getQuantity(),item.getId());
             }
-            return "订单创建成功。";
+            return "订单创建成功";
         } catch (Exception e) {
             e.printStackTrace();
-            return "订单创建失败。";
+            return "订单创建失败";
+        }
+    }
+
+    public List<Order> getListByUserId(int user_id){
+        List<Order> orderList = null;
+        try {
+            String sql = "select * from orders where user_id = ? order by createdate desc";
+            orderList = template.query(sql, new BeanPropertyRowMapper<>(Order.class),user_id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return orderList;
         }
     }
 }
