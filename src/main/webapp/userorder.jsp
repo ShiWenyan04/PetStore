@@ -16,23 +16,18 @@
                                 编号：<span class="mr-2">${order.id}</span>
                                 日期：<span class="mr-2">${order.createdate}</span>
                                 金额：¥ <span class="mr-2">${order.totalprice}</span>
-                                <button type="button" class="btn btn-outline-secondary ml-2" data-id="${order.id}">订单详情</button>
+                                <button type="button" class="btn btn-outline-secondary float-right" data-id="${order.id}">订单详情</button>
                             </h6>
                         </div>
                         <%--订单明细 默认无内容，单击 订单详情 按钮后再加载显示--%>
                        <div class="card-body d-none">
                             <table class="table panel-body ">
-                                <thead>
                                 <tr>
                                     <td></td>
                                     <td>商品名称</td>
                                     <td>单价</td>
                                     <td>数量</td>
                                 </tr>
-                                </thead>
-                                <tbody>
-
-                                </tbody>
                             </table>
                         </div>
                     </div>

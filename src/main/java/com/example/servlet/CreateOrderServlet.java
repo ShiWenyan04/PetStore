@@ -22,12 +22,12 @@ public class CreateOrderServlet extends HttpServlet {
             OrderDao orderDao = new OrderDao();
             String msg = orderDao.add(user,cart);
             if (msg.equals("订单创建成功")){
-                request.getRequestDispatcher("/myorder.jsp").forward(request,response);
+                cart.getCartItemList().clear();//购物车中的购物项列表清空
+                request.getRequestDispatcher("/UserServlet?view=userorder").forward(request,response);
             }else{
                 request.setAttribute("msg",msg);
                 request.getRequestDispatcher("/order.jsp").forward(request,response);
             }
-
         }else{
             //Session中user对象或者cart对象不存在，表示用户未登录或者Session超时，需要重新登录
             response.sendRedirect(request.getContextPath() + "/login.jsp");

@@ -1,9 +1,13 @@
 package com.example.dao;
 
+import com.example.domain.CartItem;
+import com.example.domain.Order;
 import com.example.domain.ShoppingCart;
 import com.example.domain.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,6 +19,12 @@ class OrderDaoTest {
 
     private void print(){
         System.out.println("-----账户余额:"+user.getDeposit()+" 购物车总金额："+cart.getTotalMoney()+"------");
+    }
+    private void printOrder(){
+        List<Order> orderList = orderDao.getListByUserId(user.getId());
+        for (Order order : orderList) {
+            System.out.println("订单："+order.getId()+ " 总金额："+order.getTotalprice()+" 创建日期："+order.getCreatedate());
+        }
     }
     //每个测试方法执行前，初始化购物车对象和用户对象
     @BeforeEach
@@ -60,7 +70,14 @@ class OrderDaoTest {
         user = userDao.getByEmailAndPwd("tommy@qq.com","1234@qwer");
         print();
         String msg = orderDao.add(user,cart);
-        assertEquals("订单创建成功。",msg);
-        print();
+        assertEquals("订单创建成功",msg);
+        printOrder();
+    }
+
+    @Test
+    void getListByUserId() {
+        List<Order> orderList = orderDao.getListByUserId(user.getId());
+        assertEquals(false,orderList.isEmpty());//断言 列表orderList不为空
+        printOrder();
     }
 }
