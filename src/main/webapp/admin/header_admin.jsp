@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>宠物商城</title>
+    <title>宠物商城-后台管理</title>
     <link rel="shortcut icon" href="img/favicon.ico" />
     <link rel="stylesheet" href="css/bootstrap-4.6.1.min.css" />
     <link rel="stylesheet" href="css/font-awesome-3.2.1.min.css">
@@ -16,16 +16,5 @@
 <body>
 <div class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom shadow-sm">
     <img src="img/logo.png" width="64" height="64" class="mb-2">
-    <h5 class="my-0 mr-md-auto font-weight-normal">宠物商城</h5>
-    <nav class="my-2 my-md-0 mr-md-3">
-        <a class="p-2 text-dark" href="${ctx}/IndexServlet"><i class="fa fa-key" aria-hidden="true"></i>首页</a>
-        <c:if test="${empty user}">
-            <a class="p-2 text-dark" href="${ctx}/login.jsp">请登录</a>
-        </c:if>
-        <c:if test="${!empty user}">
-            <a class="p-2 text-dark" href="${ctx}/UserServlet">欢迎：<b>${user.username}</b></a>
-        </c:if>
-        <a class="p-2 text-dark" href="${ctx}/cart.jsp">购物车</a>
-        <a class="p-2 text-dark" href="#">联系客服</a>
-    </nav>
+    <h5 class="my-0 mr-md-auto font-weight-normal">宠物商城-后台管理</h5>
 </div>

@@ -20,9 +20,14 @@ public class LoginServlet extends HttpServlet {
         UserDao userDao = new UserDao();
         User user = userDao.getByEmailAndPwd(email,pwd);
         if (user != null){
-        //3.1登录成功 user对象写入Session 重定向 首页
+        //3.1登录成功 user对象写入Session 重定向
             request.getSession().setAttribute("user",user);
-            response.sendRedirect(request.getContextPath() + "/IndexServlet");
+            //如果是管理员，进入后果管理页面
+            if ("admin@qq.com".equals(email)){
+                response.sendRedirect(request.getContextPath() + "/CategoryListServlet");
+            }else{ //其他用户，进入网站首页
+                response.sendRedirect(request.getContextPath() + "/IndexServlet");
+            }
         }else{
         //3.2登录失败 重定向 登录页面
             request.setAttribute("msg","邮箱或密码错误！");
