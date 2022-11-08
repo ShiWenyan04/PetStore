@@ -29,7 +29,7 @@ public class EditPetServlet extends HttpServlet {
         String descs = request.getParameter("descs");
         //2.使用模型（M）中的类执行业务方法
         PetDao petDao = new PetDao();
-        if (id == null){ //id为null时，执行添加宠物
+        if (id == null || "0".equals(id) ){ //id==null 或者 id==0 时，执行 添加宠物
             if (petDao.add(category_id, title, tag, photo, price, stock, descs)){
                 request.setAttribute("msg","宠物添加成功！");
             }else{
