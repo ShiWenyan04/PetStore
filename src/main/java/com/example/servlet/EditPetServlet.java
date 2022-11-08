@@ -17,6 +17,10 @@ import java.util.List;
 public class EditPetServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+
+
+
         //1.获取请求参数 id、category_id, title, tag, photo, price, stock, descs
         request.setCharacterEncoding("utf-8");
         String id = request.getParameter("id");

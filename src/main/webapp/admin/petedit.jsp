@@ -69,13 +69,22 @@
                             <textarea name="descs" class="form-control" rows="4" >${pet.descs}</textarea>
                         </div>
                         <div class="col-sm-2">
-                            <img src="${ctx}/petimg/${pet.photo}" alt="宠物图片" width="80" height="100">
+                            <img src="${ctx}/petimg/${pet.photo}" id="img" alt="宠物图片" width="80" height="100">
                         </div>
                     </div>
 
                     <div class="form-group offset-4 col-4">
                         <input type="hidden" name="id" value="${pet.id}">
                         <input type="submit" class="btn btn-primary form-group col-12" value="保存">
+                    </div>
+                </form>
+
+                <%--文件上传表单--%>
+                <form id="uploadForm" method="post" enctype="multipart/form-data">
+                    <div class="form-group offset-4 col-4">
+                        <input type="hidden" name="id" value="${pet.id}">
+                        <input type="file" id="file" name="file" size="10">
+                        <input type="button" id="uploadBtn" class="btn btn-primary form-group col-12" value="上传图片">
                     </div>
                 </form>
             </div>
@@ -86,3 +95,27 @@
     </div>
 </div>
 <%@ include file="footer_admin.jsp"%>
+<script>
+    $(document).ready(function (){
+        $('#uploadBtn').click(function (){
+            let formData = new FormData($('#uploadForm')[0]);
+            $.ajax({
+                url: '${ctx}/FileUploadServlet',
+                type: 'POST',
+                data: formData,
+                async: false,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function (returnData){
+                    $('span.text-danger').text("file upload success");
+                    $('img').setAttribute('src','${ctx}/petimg/'+returnData);
+                },error:function (returnData){
+                    $('span.text-danger').text("file upload failed");
+                }
+            });
+
+        })
+    })
+</script>
+
