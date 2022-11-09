@@ -100,7 +100,7 @@
                 data: formData,                  //表单提交数据
                 contentType: false,              //文件上传时需设置contentType=false
                 processData: false,              //文件上传时需设置processData=false
-                success: function (returnData){  //returnData是FileUploadServlet返回的字符串，内容为新文件名
+                success: function (returnData){  //returnData是FileUploadServlet返回的字符串，内容为宠物图片的新文件名
                     $('span.text-danger').text("宠物图片上传成功");      //显示提示信息
                     $('#img').prop('src','${ctx}/petimg/'+returnData); //预览上传图片
                     $('#photo').val(returnData);                       //表单隐藏元素photo的值设置为新文件名

@@ -1,11 +1,9 @@
 package com.example.dao;
 
-import com.example.domain.CartItem;
-import com.example.domain.Order;
-import com.example.domain.ShoppingCart;
-import com.example.domain.User;
+import com.example.domain.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 
 import java.util.List;
 
@@ -80,4 +78,57 @@ class OrderDaoTest {
         assertEquals(false,orderList.isEmpty());//断言 列表orderList不为空
         printOrder();
     }
+
+    @Test
+    void getListByState(){
+        List<Order> orderList = orderDao.getListByState("已付款");
+        assertEquals(false,orderList.isEmpty());//断言 列表orderList不为空
+    }
+
+    @Test
+    void getById(){
+        Order order = orderDao.getById(1);
+        assertEquals(1,order.getId());//断言 order对象id属性为1
+    }
+
+    @Test
+    void getOrderDetailListById(){
+        List<OrderDetail> orderDetailList = orderDao.getOrderDetailListById(1);
+        assertEquals(false,orderDetailList.isEmpty());//断言 列表orderDetailList不为空
+    }
+
+    @Test
+    void setState(){
+        boolean result = orderDao.setState(1,"已付款");
+        Order order = orderDao.getById(1);
+        assertEquals("已付款",order.getState());//断言 order对象状态属性为 已发货
+    }
+
+    @Test
+    void delete(){
+        //删除订单前的信息
+        Order order = orderDao.getById(1);
+        double returnMoney = order.getTotalprice();
+        UserDao userDao = new UserDao();
+        User user = userDao.getByEmailAndPwd("tommy@qq.com","1234@qwer");
+        double userMoney = user.getDeposit();
+
+        //执行删除
+        boolean result = orderDao.delete(1);
+
+        order = orderDao.getById(1);
+        user = userDao.getByEmailAndPwd("tommy@qq.com","1234@qwer");
+        assertEquals(true,result);//断言 delete方法执行结果为true
+        assertEquals("已取消",order.getState());//断言 order对象状态属性为 已取消
+        assertEquals(userMoney+returnMoney,user.getDeposit());//断言 用户的订单金额已返回账户余额
+    }
+
+    @Test
+    void getStateList(){
+        List<String> stateList = orderDao.getStateList();
+        assertEquals(false,stateList.isEmpty());//断言 列表 stateList 不为空
+        assertEquals("已付款",stateList.get(0));//断言 列表 stateList 第一项为 “已付款”
+
+    }
+
 }

@@ -15,6 +15,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 
 public class OrderDao {
@@ -103,6 +104,44 @@ public class OrderDao {
         }
     }
 
+    //根据 订单状态 获取订单列表
+    public List<Order> getListByState(String state){
+        List<Order> orderList = null;
+        try {
+            String sql = "select * from orders where state = ? order by createdate desc";
+            orderList = template.query(sql, new BeanPropertyRowMapper<>(Order.class),state);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return orderList;
+        }
+    }
+
+    // 获取单个订单对象
+    public Order getById(int id){
+        Order order = null;
+        try {
+            String sql = "select * from orders where id = ?";
+            order = template.queryForObject(sql,new BeanPropertyRowMapper<>(Order.class),id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return order;
+        }
+    }
+    // 根据订单Id获取订单明细列表
+    public List<OrderDetail> getOrderDetailListById(int id){
+        List<OrderDetail> orderDetailList = null;
+        try {
+            String sql = "select * from orderdetail where order_id = ? ";
+            orderDetailList = template.query(sql, new BeanPropertyRowMapper<>(OrderDetail.class),id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return orderDetailList;
+        }
+    }
+
     //设置订单状态
     public Boolean setState(int id,String state){
         int affectRows = 0;
@@ -119,26 +158,47 @@ public class OrderDao {
     }
 
     //删除订单 （使用事务）
-    public Boolean delete(int id,int user_id,double money){
-        //1.账户余额 还款 SQL语句
-        String sqlUser = "update users set deposit=deposit+? where id=?";
-        //2.删除OrderDetail
-        String sqlOrderDetail = " delete from orderdetail where order_id = ?";
-        //3.删除Order
-        String sqlOrder = " delete from orders where id = ?";
+    public Boolean delete(int id){
+        Order order = getById(id);
+        List<OrderDetail> orderDetailList = getOrderDetailListById(id);
 
+        //订单状态为：已付款 已发货 已收货 已取消。
+        //只有已付款状态可以 删除订单，即设置为已取消,其他状态直接返回false
+        if (!"已付款".equals(order.getState())){
+            return false;
+        }
+        //使用txTemplate，开启事务，确保这些SQL语句要么全部执行完毕，要么全部不执行，不会出现部分执行情况。
         txTemplate.execute(new TransactionCallbackWithoutResult() {
             public void doInTransactionWithoutResult (TransactionStatus status) {
                 try {
-                    template.update(sqlUser,money,user_id);
-                    template.update(sqlOrderDetail,id);
+                    //1.给用户退款：账户余额增加  SQL语句
+                    String sqlUser = "update users set deposit=deposit+? where id=?";
+                    template.update(sqlUser,order.getTotalprice(),order.getUser_id());
+                    //2.还原宠物库存：宠物库存增加
+                    for (OrderDetail detail : orderDetailList) {
+                        String sqlPet="update pets set stock=stock+? where id=?";
+                        template.update(sqlPet, detail.getQuantity(),detail.getPet_id());
+                    }
+                    //3.删除Order:不是真正删除数据库中记录，而是设置订单状态为 已取消
+                    String sqlOrder = " update orders set state='已取消' where id = ?";
                     template.update(sqlOrder,id);
                 } catch (Exception e) {
-                    status.setRollbackOnly();//事务回滚，取消所有sql执行
+                    status.setRollbackOnly();//sql执行过程中，出现异常时事务回滚，取消所有sql执行
                     e.printStackTrace();
                 }
             }
         });
         return true;
+    }
+
+    //获取 全部订单状态字符串列表
+    public List<String> getStateList(){
+        List<String> stateList = new ArrayList<>();
+        //订单状态为：已付款 已发货 已收货 已取消
+        stateList.add("已付款");
+        stateList.add("已发货");
+        stateList.add("已收货");
+        stateList.add("已取消");
+        return stateList;
     }
 }
