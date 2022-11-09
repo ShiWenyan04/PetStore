@@ -17,9 +17,9 @@ import java.util.List;
 public class PetListServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        //1.获取请求参数 category_id 若请求参数值为null，则设置 category_id 默认值 1
+        //1.获取请求参数 category_id 若请求参数值为null或者0，则设置 category_id 默认值 1
         String category_id = request.getParameter("category_id");
-        if (category_id == null){
+        if (category_id == null || "0".equals(category_id)){
             category_id = "1";
         }
         //2.使用模型（M）中的类执行业务方法，获取业务数据

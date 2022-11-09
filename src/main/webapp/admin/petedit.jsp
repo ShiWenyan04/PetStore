@@ -15,6 +15,15 @@
                 </c:if>
             </div>
             <div class="card-body">
+                <%--文件上传表单--%>
+                <form id="uploadForm" method="post">
+                <div class="form-group row">
+                    <label class="col-sm-2 col-form-label">宠物图片</label>
+                    <input type="file" id="file" name="file" class="col-sm-4">
+                    <input type="button" id="uploadBtn" class="btn btn-primary col-sm-2" value="上传">
+                </div>
+                </form>
+                <%-- 宠物数据提交表单 --%>
                 <form action="${ctx}/EditPetServlet" method="post">
                     <div class="form-group row">
                         <label class="col-sm-2 col-form-label">分类</label>
@@ -44,13 +53,6 @@
                         </div>
                     </div>
                     <div class="form-group row">
-                        <label class="col-sm-2 col-form-label">图片</label>
-                        <div class="col-sm-10">
-                            <input type="text" class="form-control" name="photo" value="${pet.photo}" >
-                            <input type="file" class="form-control-file" id="exampleFormControlFile1">
-                        </div>
-                    </div>
-                    <div class="form-group row">
                         <label class="col-sm-2 col-form-label">价格</label>
                         <div class="col-sm-10">
                             <input type="number" class="form-control" name="price" value="${pet.price}" >
@@ -69,22 +71,14 @@
                             <textarea name="descs" class="form-control" rows="4" >${pet.descs}</textarea>
                         </div>
                         <div class="col-sm-2">
-                            <img src="${ctx}/petimg/${pet.photo}" id="img" alt="宠物图片" width="80" height="100">
+                            <img src="${ctx}/petimg/${pet.photo}" id="img" alt="图片预览" width="80" height="100">
                         </div>
                     </div>
 
                     <div class="form-group offset-4 col-4">
                         <input type="hidden" name="id" value="${pet.id}">
+                        <input type="hidden" id="photo" name="photo" value="${pet.photo}">
                         <input type="submit" class="btn btn-primary form-group col-12" value="保存">
-                    </div>
-                </form>
-
-                <%--文件上传表单--%>
-                <form id="uploadForm" method="post" enctype="multipart/form-data">
-                    <div class="form-group offset-4 col-4">
-                        <input type="hidden" name="id" value="${pet.id}">
-                        <input type="file" id="file" name="file" size="10">
-                        <input type="button" id="uploadBtn" class="btn btn-primary form-group col-12" value="上传图片">
                     </div>
                 </form>
             </div>
@@ -96,25 +90,24 @@
 </div>
 <%@ include file="footer_admin.jsp"%>
 <script>
+    //使用Ajax请求上传宠物图片，页面不刷新
     $(document).ready(function (){
         $('#uploadBtn').click(function (){
-            let formData = new FormData($('#uploadForm')[0]);
+            let formData = new FormData($('#uploadForm')[0]);//获取封装表单数据
             $.ajax({
-                url: '${ctx}/FileUploadServlet',
-                type: 'POST',
-                data: formData,
-                async: false,
-                cache: false,
-                contentType: false,
-                processData: false,
-                success: function (returnData){
-                    $('span.text-danger').text("file upload success");
-                    $('img').setAttribute('src','${ctx}/petimg/'+returnData);
+                url: '${ctx}/FileUploadServlet', //表单提交url
+                type: 'post',                    //表单提交方式
+                data: formData,                  //表单提交数据
+                contentType: false,              //文件上传时需设置contentType=false
+                processData: false,              //文件上传时需设置processData=false
+                success: function (returnData){  //returnData是FileUploadServlet返回的字符串，内容为新文件名
+                    $('span.text-danger').text("宠物图片上传成功");      //显示提示信息
+                    $('#img').prop('src','${ctx}/petimg/'+returnData); //预览上传图片
+                    $('#photo').val(returnData);                       //表单隐藏元素photo的值设置为新文件名
                 },error:function (returnData){
-                    $('span.text-danger').text("file upload failed");
+                    $('span.text-danger').text("宠物图片上传失败");
                 }
             });
-
         })
     })
 </script>

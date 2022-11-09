@@ -7,6 +7,9 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Properties;
 import com.alibaba.druid.pool.DruidDataSourceFactory;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 public class JDBCUtils {
     private static DataSource ds ;
@@ -36,5 +39,14 @@ public class JDBCUtils {
      */
     public static Connection getConnection() throws SQLException {
         return  ds.getConnection();
+    }
+
+    /**
+     * TransactionTemplate 用于数据库事务控制
+     */
+    public static TransactionTemplate getTransactionTemplate() {
+        PlatformTransactionManager txManager = new DataSourceTransactionManager(
+                ds);
+        return new TransactionTemplate(txManager);
     }
 }

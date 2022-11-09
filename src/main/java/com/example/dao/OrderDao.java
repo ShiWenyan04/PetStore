@@ -7,6 +7,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.PreparedStatementCreator;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.transaction.TransactionStatus;
+import org.springframework.transaction.support.TransactionCallbackWithoutResult;
+import org.springframework.transaction.support.TransactionTemplate;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -15,6 +19,7 @@ import java.util.List;
 
 public class OrderDao {
     private JdbcTemplate template=new JdbcTemplate(JDBCUtils.getDataSource());
+    private TransactionTemplate txTemplate = JDBCUtils.getTransactionTemplate();
 
     //检查是否可以创建订单：（1）账户余额是否大于订单金额？
     public Boolean checkDeposit(User user, ShoppingCart cart){
@@ -96,5 +101,44 @@ public class OrderDao {
         } finally {
             return orderList;
         }
+    }
+
+    //设置订单状态
+    public Boolean setState(int id,String state){
+        int affectRows = 0;
+        try {
+            //1.编写sql
+            String sql = "update orders set state=? where id=?";
+            //2.调用update方法，写入数据库
+            affectRows = template.update(sql,state,id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return affectRows > 0;
+        }
+    }
+
+    //删除订单 （使用事务）
+    public Boolean delete(int id,int user_id,double money){
+        //1.账户余额 还款 SQL语句
+        String sqlUser = "update users set deposit=deposit+? where id=?";
+        //2.删除OrderDetail
+        String sqlOrderDetail = " delete from orderdetail where order_id = ?";
+        //3.删除Order
+        String sqlOrder = " delete from orders where id = ?";
+
+        txTemplate.execute(new TransactionCallbackWithoutResult() {
+            public void doInTransactionWithoutResult (TransactionStatus status) {
+                try {
+                    template.update(sqlUser,money,user_id);
+                    template.update(sqlOrderDetail,id);
+                    template.update(sqlOrder,id);
+                } catch (Exception e) {
+                    status.setRollbackOnly();//事务回滚，取消所有sql执行
+                    e.printStackTrace();
+                }
+            }
+        });
+        return true;
     }
 }
