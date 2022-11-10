@@ -73,7 +73,7 @@
     $(document).ready(function () {
         $("#state").change(function () {
             let state = $(this).val();//select选中项的值
-            //用户选择订单状态后，页面自动跳转并携带选中状态的值
+            //用户选择订单状态后，页面跳转并携带选中状态的值
             window.location.href = "${ctx}/OrderListServlet?state="+state;
         });
     });

@@ -1,12 +1,7 @@
 package com.example.servlet;
 
-import com.example.dao.CategoryDao;
 import com.example.dao.OrderDao;
-import com.example.dao.PetDao;
-import com.example.domain.Category;
 import com.example.domain.Order;
-import com.example.domain.Pet;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
