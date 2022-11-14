@@ -27,18 +27,16 @@ public class OrderDetailServlet extends HttpServlet {
         List<OrderDetail> orderDetailList = orderDao.getOrderDetailListById(id);
         List<Pet> petList = orderDao.getPetListById(id);
         //3.将数据转化为JSon格式，响应给客户端
-        response.setContentType("text/json;charset=utf-8");
-
         //3.1 Java对象列表 转化 JSON对象列表
         JSONArray detailJSONArray =JSONArray.parseArray(JSON.toJSONString(orderDetailList));
-        //3.2 给每一个OrderDetail对象增加一个title属性 （因为OrderDetai中只有id属性
+        //3.2 给每一个OrderDetail对象增加一个title属性 （因为OrderDetail中未包含宠物名称属性）
         for (int i=0; i < detailJSONArray.size(); i++){
             JSONObject detailObj = (JSONObject)detailJSONArray.get(i);
             detailObj.put("title",petList.get(i).getTitle());
         }
         //3.3 将JSON对象列表转化为字符串响应给客户端
+        response.setContentType("text/json;charset=utf-8");
         response.getWriter().write(detailJSONArray.toString());
-
     }
 
     @Override
