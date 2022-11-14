@@ -73,7 +73,7 @@ public class OrderDao {
             newOrderId= keyHolder.getKey().intValue();//获取 新增Order记录主键id的值
             //2.新增 OrderDetail 记录SQL语句，
             for (CartItem item : cart.getCartItemList()) {
-                String sqlOrderDetail="INSERT INTO orderdetail(order_id,pet_id,quantity,price,subtotal) VALUES(?,?,?,?,?)";
+                String sqlOrderDetail="INSERT INTO orderdetail(order_id,pet_id,price,quantity,subtotal) VALUES(?,?,?,?,?)";
                 template.update(sqlOrderDetail, newOrderId,item.getId(),item.getPrice(),
                         item.getQuantity(),item.getPrice()*item.getQuantity());
             }
@@ -201,4 +201,18 @@ public class OrderDao {
         stateList.add("已取消");
         return stateList;
     }
+
+    // 根据订单Id获取订单明细列表对应的宠物列表
+    public List<Pet> getPetListById(int id){
+        List<OrderDetail> orderDetailList = getOrderDetailListById(id);
+        //按照 OrderDetail列表顺序获取对应的Pet，并组装成List
+        List<Pet>  petlList = new ArrayList<>();
+        PetDao petDao = new PetDao();
+        for (int i=0; i <  orderDetailList.size(); i++){
+            OrderDetail detail = orderDetailList.get(i);
+            petlList.add(petDao.getById(detail.getPet_id()));
+        }
+        return petlList;
+    }
+
 }

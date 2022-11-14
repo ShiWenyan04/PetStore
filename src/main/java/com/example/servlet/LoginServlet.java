@@ -22,10 +22,10 @@ public class LoginServlet extends HttpServlet {
         if (user != null){
         //3.1登录成功 user对象写入Session 重定向
             request.getSession().setAttribute("user",user);
-            //如果是管理员，进入后果管理页面
+            //如果是管理员，进入管理页面
             if ("admin@qq.com".equals(email)){
                 response.sendRedirect(request.getContextPath() + "/CategoryListServlet");
-            }else{ //其他用户，进入网站首页
+            }else{ //普通用户，进入网站首页
                 response.sendRedirect(request.getContextPath() + "/IndexServlet");
             }
         }else{

@@ -11,7 +11,7 @@
                     <th></th>
                     <th>名称</th>
                     <th>价格</th>
-                    <th>数量</th>
+                    <th class="text-center" colspan="3">数量</th>
                     <th>小计</th>
                     <th>操作</th>
                 </tr>
@@ -25,7 +25,22 @@
                             <span> ¥ ${cartItem.price}</span>
                         </td>
                         <td>
+                            <form class="form-inline mt-0" action="${ctx}/EditCartServlet" method="post">
+                                <input type="hidden" name="id" value="${cartItem.id}">
+                                <input type="hidden" name="type" value="增加">
+                                <input type="submit" class="btn btn-light" value="+">
+                            </form>
+                        </td>
+                        <td>
+                            <%-- <input type="text" class="form-control" name="quantity" value="${cartItem.quantity}">--%>
                             <input type="text" class="form-control" name="quantity" value="${cartItem.quantity}">
+                        </td>
+                        <td>
+                            <form class="form-inline  mt-0"  action="${ctx}/EditCartServlet" method="post">
+                                <input type="hidden" name="id" value="${cartItem.id}">
+                                <input type="hidden" name="type" value="减少">
+                                <input type="submit" class="btn btn-light" value="-">
+                            </form>
                         </td>
                         <td>
                             <span> ¥ ${cartItem.getSubTotal()}</span>

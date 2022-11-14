@@ -80,4 +80,35 @@ public class PetDao {
         }
     }
 
+    // 第12章 根据宠物分类获取最新上架12只宠物对象列表
+    public List<Pet> getNewListByCategoryId(int category_id){
+        List<Pet> petList = null;
+        String sql = "";
+        try {
+            if (category_id == 0){ //  category_id == 0 无分类情况
+                sql = "select * from pets order by ondate desc limit 12";
+                petList = template.query(sql, new BeanPropertyRowMapper<>(Pet.class));
+            }else{ // category_id != 0 有分类情况
+                sql = "select * from pets where category_id = ? order by ondate desc limit 12";
+                petList = template.query(sql, new BeanPropertyRowMapper<>(Pet.class),category_id);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return petList;
+        }
+    }
+
+    // 第12章 根据关键字获取最新上架12只宠物对象列表
+    public List<Pet> getNewListByKey(String key){
+        List<Pet> petList = null;
+        try {
+            String sql = "select * from pets where title like concat('%',?,'%') order by ondate desc limit 12";
+            petList = template.query(sql, new BeanPropertyRowMapper<>(Pet.class),key);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            return petList;
+        }
+    }
 }

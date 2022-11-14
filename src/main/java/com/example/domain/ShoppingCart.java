@@ -65,4 +65,22 @@ public class ShoppingCart {
             }
         }
     }
+    //编辑购物项数量 增加或者减少
+    public void edit(int id,String type){
+        for (CartItem item: this.cartItemList) {
+            if (item.getId() == id){
+                if("增加".equals(type)){
+                    item.setQuantity(item.getQuantity()+1);
+                }else{
+                    //数量减少到0时，需要从购物项列表中移除
+                    if (item.getQuantity() - 1 == 0){
+                        this.cartItemList.remove(item);
+                    }else{
+                        item.setQuantity(item.getQuantity()-1);
+                    }
+                }
+                break;
+            }
+        }
+    }
 }

@@ -10,7 +10,7 @@
             </div>
             <div class="card-body">
                 <c:forEach items="${orderList}" var="order">
-                    <div class="card">
+                    <div class="card order">
                         <div class="card-header">
                             <h6>
                                 编号：<span class="mr-2">${order.id}</span>
@@ -21,12 +21,12 @@
                         </div>
                         <%--订单明细 默认无内容，单击 订单详情 按钮后再加载显示--%>
                        <div class="card-body d-none">
-                            <table class="table panel-body ">
+                            <table class="table panel-body" id="detailTable">
                                 <tr>
-                                    <td></td>
-                                    <td>商品名称</td>
-                                    <td>单价</td>
-                                    <td>数量</td>
+                                    <th>商品名称</th>
+                                    <th>单价</th>
+                                    <th>数量</th>
+                                    <th>小计</th>
                                 </tr>
                             </table>
                         </div>
@@ -37,3 +37,31 @@
     </div>
 </div>
 <%@ include file="footer.jsp"%>
+<script type="text/javascript">
+    $(document).ready(function () {
+        //“订单详情”按钮单击事件，使用jquery的one方法，该事件只执行一次。避免多次点击重复加载数据问题。
+        $(".btn").one("click",function () {
+            let orderId = $(this).data("id"); //获取订单id
+            let $detailTable = $(this).parents(".order").find("#detailTable");//获取先显示的订单详情的tabel元素
+            $.ajax({
+                type:"post",
+                url:"${ctx}/OrderDetailServlet",
+                data:{id:orderId},
+                success:function (returnData){
+                    //debugger;   //debugger 用于 开启浏览器JavaScript代码调试，调试完成后删除本行代码
+                    //将请求返回的json数据在页面上展示
+                    let detailList = eval(returnData);//json字符串转化为js对象
+                    for (let i=0; i<detailList.length; i++){
+                        let detail = detailList[i];
+                        //字符串拼接，模板字符串
+                        let $tr = "<tr><td>"+detail.title+"</td><td>"+detail.price+"</td><td>"+detail.quantity+"</td><td>"+detail.subtotal+"</td></tr>";
+                        $detailTable.append($tr);
+                    }
+                    $detailTable.parent().removeClass("d-none");
+                }
+            });
+
+        });
+    });
+</script>
+

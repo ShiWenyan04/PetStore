@@ -22,7 +22,27 @@
                     <a class="btn btn-warning" href="${ctx}/IndexServlet">返回首页</a>
                 </nav>
             </form>
+            <%-- 第12章 优化代码 校验购买数量是否小于等于库存数量  --%>
+            <div class="text-center">
+                <span id="msg" class="text-danger"></span>
+            </div>
         </div>
     </div>
 </div>
 <%@ include file="footer.jsp"%>
+
+<%-- 第12章 优化代码 校验购买数量是否小于等于库存数量  --%>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("form").submit(function () {
+            $("#msg").text("");
+            let quantity = $("#pet-quantity").val(); //表单元素，使用val()方法获取值
+            let stock = $("#pet-stock").text();//span元素，使用text()方法获取内容
+            if (parseInt(quantity) > parseInt(stock)){ //字符串转数字后比较大小
+                $("#msg").text("库存不足，请修改购买数量。");
+                //返回false，表单不提交
+                return false;
+            }
+        });
+    });
+</script>

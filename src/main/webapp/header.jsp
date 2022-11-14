@@ -25,7 +25,15 @@
         <c:if test="${!empty user}">
             <a class="p-2 text-dark" href="${ctx}/UserServlet">欢迎：<b>${user.username}</b></a>
         </c:if>
-        <a class="p-2 text-dark" href="${ctx}/cart.jsp">购物车</a>
+        <%-- <a class="p-2 text-dark" href="${ctx}/cart.jsp">购物车</a> --%>
+
+        <%-- 第12章 优化代码  增加显示购物车内数量  --%>
+        <c:if test="${empty cart}">
+            <a class="p-2 text-dark" href="${ctx}/cart.jsp">购物车</a>
+        </c:if>
+        <c:if test="${!empty cart}">
+            <a class="p-2 text-dark" href="${ctx}/cart.jsp">购物车(<span id="cart-item-quantity">${cart.getTotalCount()}</span>)</a>
+        </c:if>
         <a class="p-2 text-dark" href="#">联系客服</a>
     </nav>
 </div>
