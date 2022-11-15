@@ -42,21 +42,22 @@
         //“订单详情”按钮单击事件，使用jquery的one方法，该事件只执行一次。避免多次点击重复加载数据问题。
         $(".btn").one("click",function () {
             let orderId = $(this).data("id"); //获取订单id
-            let $detailTable = $(this).parents(".order").find("#detailTable");//获取先显示的订单详情的tabel元素
+            let $detailTable = $(this).parents(".order").find("#detailTable");//获取用于显示  订单详情 的 table元素
             $.ajax({
                 type:"post",
                 url:"${ctx}/OrderDetailServlet",
                 data:{id:orderId},
-                success:function (returnData){
-                    //debugger;   //debugger 用于 开启浏览器JavaScript代码调试，调试完成后删除本行代码
-                    //将请求返回的json数据在页面上展示
+                success:function (returnData){//returnData 变量中保存在Servlet返回的数据
+                    //debugger;   //用于 开启浏览器JavaScript代码调试，调试完成后删除本行代码
+                    //将请求返回的json数据在页面上展示，需要动态构造tr元素，添加到table元素中
                     let detailList = eval(returnData);//json字符串转化为js对象
                     for (let i=0; i<detailList.length; i++){
                         let detail = detailList[i];
-                        //字符串拼接，模板字符串
+                        //字符串拼接
                         let $tr = "<tr><td>"+detail.title+"</td><td>"+detail.price+"</td><td>"+detail.quantity+"</td><td>"+detail.subtotal+"</td></tr>";
                         $detailTable.append($tr);
                     }
+                    //显示订单详情，d-none表示display:none,移除该样式即可显示在页面上
                     $detailTable.parent().removeClass("d-none");
                 }
             });
