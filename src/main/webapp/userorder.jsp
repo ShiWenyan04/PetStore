@@ -60,7 +60,6 @@
                     $detailTable.parent().removeClass("d-none");
                 }
             });
-
         });
     });
 </script>

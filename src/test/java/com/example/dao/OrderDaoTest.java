@@ -128,7 +128,17 @@ class OrderDaoTest {
         List<String> stateList = orderDao.getStateList();
         assertEquals(false,stateList.isEmpty());//断言 列表 stateList 不为空
         assertEquals("已付款",stateList.get(0));//断言 列表 stateList 第一项为 “已付款”
-
+    }
+    @Test
+    void getPetListById(){
+        //获取编号id为1的订单详情列表
+        List<OrderDetail> orderDetailList = orderDao.getOrderDetailListById(1);
+        //获取编号id为1的订单详情列表 对应的宠物列表
+        List<Pet> petList = orderDao.getPetListById(1);
+        for (int i=0; i<orderDetailList.size(); i++){
+            //断言 两个列表的宠物id是一一对应相等的
+            assertEquals(orderDetailList.get(i).getPet_id(),petList.get(i).getId());
+        }
     }
 
 }
