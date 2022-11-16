@@ -13,7 +13,7 @@ body{
     width: auto;
     max-width: 680px;
   }
-/***** index2.jsp 页面样式 *****/
+/***** index.jsp 页面样式 *****/
 .card-deck .card {
   min-width: 220px;
 }
@@ -41,7 +41,7 @@ body{
   margin-right: 30px;
   color:#c30;
 }
-/***** detail2.jsp 页面样式 *****/
+/***** detail.jsp 页面样式 *****/
 input[name=quantity]{
   width: 120px;
 }
