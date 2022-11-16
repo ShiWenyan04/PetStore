@@ -63,5 +63,23 @@ class PetDaoTest {
         assertEquals(12,pet.getStock());
     }
 
+    @Test
+    void getNewListByCategoryId(){
+        List<Pet> petList = petDao.getNewListByCategoryId(1);
+        assertEquals(false,petList.isEmpty());
+        assertEquals(1,petList.get(0).getCategory_id());
+        petList = petDao.getNewListByCategoryId(0);
+        assertEquals(false,petList.isEmpty());
+    }
+    @Test
+    void getNewListByKey(){
+        List<Pet> petList = petDao.getNewListByKey ("雀");
+        //断言 列表中宠物对象数量不为空
+        assertEquals(false,petList.isEmpty());
+        //断言 列表中宠物对象的名称包含关键字 雀
+        for (Pet pet : petList) {
+            assertEquals(true,pet.getTitle().indexOf("雀") > -1);
+        }
+    }
 
 }

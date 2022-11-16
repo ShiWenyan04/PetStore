@@ -16,7 +16,7 @@ public class SetPwdServlet extends HttpServlet {
         int id = Integer.parseInt(request.getParameter("id"));
         String oldPwd = request.getParameter("oldPwd");
         String newPwd = request.getParameter("newPwd");
-        //2.使用模型（M）中的类执行业务方法
+        //2.使用模型（M）中的对象执行业务方法
         UserDao userDao = new UserDao();
         if (userDao.setPwd(id,oldPwd,newPwd)){
         //3.1修改密码成功

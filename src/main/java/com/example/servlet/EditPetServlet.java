@@ -27,7 +27,7 @@ public class EditPetServlet extends HttpServlet {
         double price = Double.parseDouble(request.getParameter("price"));
         int stock = Integer.parseInt(request.getParameter("stock"));
         String descs = request.getParameter("descs");
-        //2.使用模型（M）中的类执行业务方法
+        //2.使用模型（M）中的对象执行业务方法
         PetDao petDao = new PetDao();
         if (id == null || "0".equals(id) ){ //id==null 或者 id==0 时，执行 添加宠物
             if (petDao.add(category_id, title, tag, photo, price, stock, descs)){

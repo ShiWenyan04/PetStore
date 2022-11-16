@@ -16,12 +16,12 @@ public class IndexServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         /* 第9章，首页最新12只宠物代码(不分类）
         //1.获取请求参数（本次请求处理中无参数）
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         PetDao petDao = new PetDao();
         List<Pet> petList = petDao.getNewList();
         //3.将数据传递给视图（V）并展示（请求转发，浏览器的URL无变化）
         request.setAttribute("petList",petList);
-        request.getRequestDispatcher("/index_plus.jsp").forward(request,response);
+        request.getRequestDispatcher("/index.jsp").forward(request,response);
         */
 
         //第12章，优化代码，首页增加分类浏览功能
@@ -30,7 +30,7 @@ public class IndexServlet extends HttpServlet {
         if (category_id == null){ //默认无分类，Category_id设置为0
             category_id = "0";
         }
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         PetDao petDao = new PetDao();
         List<Pet> petList = petDao.getNewListByCategoryId(Integer.parseInt(category_id));
         CategoryDao categoryDao = new CategoryDao();
@@ -39,7 +39,7 @@ public class IndexServlet extends HttpServlet {
         request.setAttribute("petList",petList);
         request.setAttribute("categoryList",categoryList);
         request.setAttribute("current_category_id",category_id);
-        request.getRequestDispatcher("/index_plus.jsp").forward(request,response);
+        request.getRequestDispatcher("/index.jsp").forward(request,response);
     }
 
     @Override

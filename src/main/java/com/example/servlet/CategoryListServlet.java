@@ -15,7 +15,7 @@ public class CategoryListServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         //1.获取请求参数（本次请求处理中无参数）
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         CategoryDao categoryDao = new CategoryDao();
         List<Category> categoryList = categoryDao.getList();
         //3.将数据传递给视图（V）并展示（请求转发，浏览器的URL无变化）

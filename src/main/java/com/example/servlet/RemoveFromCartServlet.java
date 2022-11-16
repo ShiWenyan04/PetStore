@@ -19,7 +19,7 @@ public class RemoveFromCartServlet extends HttpServlet {
             cart.remove(id);
             response.sendRedirect(request.getContextPath() + "/cart.jsp");
         } else{//2.2 若Session中不存在cart对象，则响应客户端首页视图页面
-            response.sendRedirect(request.getContextPath() + "/index.jsp");
+            response.sendRedirect(request.getContextPath() + "/index2.jsp");
         }
     }
 

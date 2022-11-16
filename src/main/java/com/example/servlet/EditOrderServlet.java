@@ -20,7 +20,7 @@ public class EditOrderServlet extends HttpServlet {
         String type = request.getParameter("type");
         String state = request.getParameter("state");
 
-        //2.使用模型（M）中的类执行业务方法
+        //2.使用模型（M）中的对象执行业务方法
         OrderDao orderDao = new OrderDao();
         if ("发货".equals(type)){
             if (orderDao.setState(Integer.parseInt(id),"已发货")){

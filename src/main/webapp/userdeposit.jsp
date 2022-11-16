@@ -1,6 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ include file="header.jsp"%>
-
 <div class="row container">
     <%@ include file="sidebar.jsp"%>
     <div class="col-9">

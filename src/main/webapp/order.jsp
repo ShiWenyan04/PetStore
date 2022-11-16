@@ -1,6 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ include file="header.jsp"%>
-
 <div class="container">
     <div class="card">
         <div class="card-header">订单明细</div>

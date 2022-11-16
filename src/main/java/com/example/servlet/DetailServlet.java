@@ -13,12 +13,12 @@ public class DetailServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         //1.获取请求参数 id
         String id = request.getParameter("id");
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         PetDao petDao = new PetDao();
         Pet pet = petDao.getById(Integer.parseInt(id));
         //3.将数据传递给视图（V）并展示（请求转发，浏览器的URL无变化）
         request.setAttribute("pet",pet);
-        request.getRequestDispatcher("/detail_plus.jsp").forward(request,response);
+        request.getRequestDispatcher("/detail.jsp").forward(request,response);
     }
 
     @Override

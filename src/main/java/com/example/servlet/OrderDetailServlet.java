@@ -22,7 +22,7 @@ public class OrderDetailServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         //1.获取请求参数  订单编号 id
         int id =Integer.parseInt(request.getParameter("id"));
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         OrderDao orderDao = new OrderDao();
         List<OrderDetail> orderDetailList = orderDao.getOrderDetailListById(id);
         List<Pet> petList = orderDao.getPetListById(id);

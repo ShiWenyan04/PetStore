@@ -13,7 +13,7 @@ public class AddToCartServlet extends HttpServlet {
         //1.获取请求参数 id、quantity
         int id = Integer.parseInt(request.getParameter("id"));
         int quantity = Integer.parseInt(request.getParameter("quantity"));
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         //2.1 初始化购物车对象cart：若Session已存在该用户的cart则使用之，否则实例化cart对象
         ShoppingCart cart ;
         if(request.getSession().getAttribute("cart") != null){

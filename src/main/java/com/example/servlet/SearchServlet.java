@@ -28,7 +28,7 @@ public class SearchServlet extends HttpServlet {
         //3.将数据传递给视图（V）并展示（请求转发，浏览器的URL无变化）
         request.setAttribute("petList",petList);
         request.setAttribute("categoryList",categoryList);
-        request.getRequestDispatcher("/index_plus.jsp").forward(request,response);
+        request.getRequestDispatcher("/index.jsp").forward(request,response);
     }
 
     @Override

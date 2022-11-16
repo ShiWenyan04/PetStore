@@ -22,7 +22,7 @@ public class PetServlet extends HttpServlet {
         String category_id = request.getParameter("category_id");
         String id = request.getParameter("id");
 
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         PetDao petDao = new PetDao();
         Pet pet;
         if (id != null){//编辑宠物，获取宠物对象

@@ -17,7 +17,7 @@ public class RechargeServlet extends HttpServlet {
         //1.获取请求参数 id、money
         int id = Integer.parseInt(request.getParameter("id"));
         double money = Double.parseDouble(request.getParameter("money"));
-        //2.使用模型（M）中的类执行业务方法
+        //2.使用模型（M）中的对象执行业务方法
         UserDao userDao = new UserDao();
         if (userDao.recharge(id,money)){
         //3.1充值成功 同时更新Session中user对象信息

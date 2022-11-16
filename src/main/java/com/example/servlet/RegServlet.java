@@ -22,7 +22,7 @@ public class RegServlet extends HttpServlet {
         String email = request.getParameter("email");
         String phone = request.getParameter("phone");
         String address = request.getParameter("address");
-        //2.使用模型（M）中的类执行业务方法
+        //2.使用模型（M）中的对象执行业务方法
         UserDao userDao = new UserDao();
         if (userDao.add(username, pwd, realname,email,phone,address)){
         //3.1注册成功 重定向 登录页面

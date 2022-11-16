@@ -19,7 +19,7 @@ public class EditCategoryServlet extends HttpServlet {
         request.setCharacterEncoding("utf-8");
         String id = request.getParameter("id");
         String name = request.getParameter("name");
-        //2.使用模型（M）中的类执行业务方法
+        //2.使用模型（M）中的对象执行业务方法
         CategoryDao categoryDao = new CategoryDao();
         if (id == null){ //id为null时，执行添加分类
             if (categoryDao.add(name)){

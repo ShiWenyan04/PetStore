@@ -22,7 +22,7 @@ public class PetListServlet extends HttpServlet {
         if (category_id == null || "0".equals(category_id)){
             category_id = "1";
         }
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         PetDao petDao = new PetDao();
         List<Pet> petList = petDao.getListByCategoryId(Integer.parseInt(category_id));
         //3.将数据传递给视图（V）并展示（请求转发，浏览器的URL无变化）

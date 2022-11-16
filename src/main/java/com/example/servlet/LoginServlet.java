@@ -16,7 +16,7 @@ public class LoginServlet extends HttpServlet {
         //1.获取请求参数 email、pwd
         String email = request.getParameter("email");
         String pwd = request.getParameter("pwd");
-        //2.使用模型（M）中的类执行业务方法
+        //2.使用模型（M）中的对象执行业务方法
         UserDao userDao = new UserDao();
         User user = userDao.getByEmailAndPwd(email,pwd);
         if (user != null){

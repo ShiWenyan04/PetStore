@@ -21,7 +21,7 @@ public class OrderListServlet extends HttpServlet {
         if (state == null || "".equals(state)){
             state = "已付款";
         }
-        //2.使用模型（M）中的类执行业务方法，获取业务数据
+        //2.使用模型（M）中的对象执行业务方法，获取业务数据
         OrderDao orderDao = new OrderDao();
         List<Order> orderList = orderDao.getListByState(state);
         List<String> stateList = orderDao.getStateList();
