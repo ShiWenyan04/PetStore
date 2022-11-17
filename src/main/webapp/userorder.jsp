@@ -12,9 +12,9 @@
                     <div class="card order">
                         <div class="card-header">
                             <h6>
-                                编号：<span class="mr-2">${order.id}</span>
-                                日期：<span class="mr-2">${order.createdate}</span>
-                                金额：¥ <span class="mr-2">${order.totalprice}</span>
+                                编号:<span class="mr-2">${order.id}</span>
+                                日期:<span class="mr-2">${order.createdate}</span>
+                                金额:¥<span class="mr-2">${order.totalprice}</span>
                                 <button type="button" class="btn btn-outline-secondary float-right" data-id="${order.id}">订单详情</button>
                             </h6>
                         </div>
